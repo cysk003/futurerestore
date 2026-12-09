@@ -336,14 +336,16 @@ int main_r(int argc, const char * argv[]) {
     }
     if (doRestore24kPwn) client.setRestore24kpwn(doRestore24kPwn);    
     if (needsDecryptedRamdisk) client.setNeedsDecryptedRamdisk(needsDecryptedRamdisk);
-    if (apticketPaths.size()) client.loadAPTickets(apticketPaths);
+
     if (requestFreshAPTicketVariant){
         if (llbipsw) {
             client.requestFreshAPTicket(llbipsw, requestFreshAPTicketVariant, true);
         }else{
             client.requestFreshAPTicket(ipsw, requestFreshAPTicketVariant);
         }
-    }
+        if (apticketPaths.size()) client.storeAPTicket(apticketPaths.front());
+    } else if (apticketPaths.size()) client.loadAPTickets(apticketPaths);
+
     if (llbipsw) client.setLLBFromIPSW(llbipsw);
 
     if (ramdiskPath) client.setCustomRamdisk(ramdiskPath);

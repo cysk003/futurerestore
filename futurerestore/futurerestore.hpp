@@ -66,7 +66,8 @@ public:
     void setNeedsDecryptedRamdisk(bool needsDecryptedRamdisk);
     void setNoTicketNeeded(bool ticketIsNotNeeded);
     void loadAPTickets(const std::vector<const char*> &APTicketPaths);
-    
+    void storeAPTicket(const char* outPath);
+
     idevicerestore_mode_t *getDeviceMode();
     bool isInRestoreMode();
     void putDeviceIntoRecovery();

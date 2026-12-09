@@ -282,6 +282,13 @@ void futurerestore::loadAPTickets(const std::vector<const char *> &apticketPaths
     }
 }
 
+void futurerestore::storeAPTicket(const char* outPath){
+    retassure(_aptickets.size(), "No ticket to store");
+    retassure(!tihmstar::fileExists(outPath), "Ticket already exists at path '%s'",outPath);
+    plist_t p_ticket = _aptickets.front();
+    retassure(plist_write_to_file(p_ticket, outPath, PLIST_FORMAT_XML, PLIST_OPT_NONE) == PLIST_ERR_SUCCESS, "Failed to store ticket to path '%s'",outPath);
+}
+
 idevicerestore_mode_t *futurerestore::getDeviceMode(){
     mutex_lock(&_client->device_event_mutex);
     cleanup([&]{
